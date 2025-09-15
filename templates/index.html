@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Академія — Список студентів</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        header img {
+            height: 60px;
+            margin-right: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        a.button {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: white;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .actions a {
+            margin-left: 10px;
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .actions a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd 9GcQr3IeBUdY2txNlm1pKy8BzrkRyBdsJKngcwg&s" alt="Логотип університету">
+        <h1>Академія — Список студентів</h1>
+    </header>
+
+    <div class="container">
+        <a class="button" href="{{ url_for('add_student') }}">➕ Додати студента</a>
+
+        <ul>
+            {% for student in students %}
+                <li>
+                    <strong>{{ student.name }}</strong> — вік: {{ student.age }}, курс: {{ student.course }}
+                    <div class="actions">
+                        <a href="{{ url_for('update_student', id=student.id) }}">✏️ Редагувати</a>
+                        <a href="{{ url_for('delete_student', id=student.id) }}" onclick="return confirm('Ви впевнені, що хочете видалити цього студента?')">🗑️ Видалити</a>
+                    </div>
+                </li>
+            {% else %}
+                <li>Наразі немає студентів у базі.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
+

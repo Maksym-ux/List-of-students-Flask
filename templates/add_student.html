@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru,uk,ua">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить студента</title>
+</head>
+<body>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd 9GcQr3IeBUdY2txNlm1pKy8BzrkRyBdsJKngcwg&s" alt="Логотип університету">
+    <h1>Добавить нового студента</h1>
+    <form method="POST">
+        <label>Имя: <input type="text" name="name"></label><br>
+        <label>Возраст: <input type="text" name="age"></label><br>
+        <label>Курс: <input type="text" name="course"></label><br>
+        <button type="submit">Добавить</button>
+    </form>
+    <a href="{{ url_for('index') }}">Назад</a>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li style="color: red;">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>
